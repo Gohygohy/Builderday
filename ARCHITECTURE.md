@@ -159,4 +159,4 @@ supabase/
 | Role escalation | Role is set by an auth trigger from a whitelisted metadata value (`customer` / `pharmacy`). A `BEFORE UPDATE` trigger blocks role/status/verification changes unless `is_admin()`. |
 | Duplicate notifications under concurrency | Unique `dedupe_key` + `ON CONFLICT DO NOTHING`, and the request is set to `fulfilled` in the same transaction. |
 | Nominatim limits | Debounce at ≥1 s and search only on submit. Optional, because the map pin alone always works. |
-| Node toolchain on this machine | The system `node` is broken (partial Arch upgrade: needs `libsimdjson.so.37`). A user-local Node is installed via `pnpm env`. The fix for the system Node is `sudo pacman -Syu`. |
+| Node toolchain on this machine | The system `node` is broken (partial Arch upgrade: needs `libsimdjson.so.37`). A user-local Node is installed via `npm run env`. The fix for the system Node is `sudo pacman -Syu`. |

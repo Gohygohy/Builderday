@@ -13,18 +13,26 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` PASSED (verified) · `[!]` BLOC
 - [ ] Open questions answered by the product owner (see README "Open questions")
 
 ## Phase 1: Foundation
-- [ ] Vite + React + TS (strict) scaffold
-- [ ] Tailwind CSS v4 with design tokens
-- [ ] React Router with layouts and role-guard placeholders
-- [ ] Supabase client + validated env (`.env.example`)
-- [ ] Folder structure
-- [ ] UI kit: Button, Input, Field, Card, Badge, Dialog/ConfirmDialog, Skeleton, EmptyState, Toast, Spinner
-- [ ] i18n provider (ar RTL / fr LTR), typed dictionaries, language switch
-- [ ] Vitest setup + first tests
-- Verify: `tsc` clean, build OK, dev server starts, no console errors, responsive shell, Supabase connection ([!] until credentials)
+- [x] Vite 8 + React 19 + TypeScript 7 (strict, `noUncheckedIndexedAccess`), path alias `@/`
+- [x] Tailwind CSS v4 with design tokens (`src/index.css`), IBM Plex Sans Arabic (Arabic + Latin)
+- [x] React Router 8: `PublicLayout`, `DashboardLayout` (sidebar → mobile drawer), 404, explicit "coming soon" placeholder
+- [x] Supabase client (`getSupabase`, anon key only) + zod-validated env + config-error screen + `.env.example`
+- [x] Folder structure per ARCHITECTURE.md §4
+- [x] UI kit: Button, Input/Field, Card, Badge, Dialog/ConfirmDialog (native `<dialog>`), Skeleton, Spinner, EmptyState, Toast
+- [x] i18n: typed ar/fr dictionaries (missing key = TS error), RTL/LTR on `<html>`, persisted switcher
+- [x] Vitest + Testing Library: 9 tests (env, i18n parity/switching, layouts/routing/drawer)
+- [x] `vercel.json` SPA rewrite
+- Verify:
+  - [x] `npm run typecheck`: clean
+  - [x] `npm test`: 9/9 passed
+  - [x] `npm run build`: OK (412 kB JS / 129 kB gzip; will code-split per area later)
+  - [x] Dev server starts; headless Chromium: no console errors
+  - [x] Responsive shell checked at 390×844 and 1280×800 (Arabic RTL); LTR verified by unit test
+  - [x] Supabase connection: Auth health 200 with anon key; CLI linked to project `jjeygpbtwkbyndhorepa`
+- Note: home search box is UI only; autocomplete is Phase 4.
 
 ## Phase 2: Database and security
-- [ ] Local Supabase stack (CLI via pnpm dlx + Docker)
+- [ ] Local Supabase stack (CLI via npx + Docker)
 - [ ] Migrations: extensions, enums, tables, constraints, indexes
 - [ ] Search normalisation + trigram indexes
 - [ ] RLS policies + guard triggers + helper functions
